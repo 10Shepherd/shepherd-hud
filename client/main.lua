@@ -151,7 +151,7 @@ local function getLayout()
         left = margin,
         bottom = margin,
         mapWidth = 1.0 / (4.0 * GetAspectRatio(false)),
-        duration = Config.TransitionTime
+        duration = Config.TransitionTime,
     }
 end
 
@@ -262,7 +262,7 @@ local function updateHud()
         time = getTime(),
         route = getRoute(),
         voiceRange = getVoiceRange(),
-        talking = NetworkIsPlayerTalking(PlayerId())
+        talking = NetworkIsPlayerTalking(PlayerId()),
     }
 
     addStatusState(state, ped)
@@ -317,7 +317,7 @@ TriggerEvent('chat:addSuggestion', '/' .. Config.CinematicCommand, 'Toggle cinem
 if Config.Aop.enabled then
     RegisterCommand(Config.Aop.showCommand, function()
         TriggerEvent('chat:addMessage', {
-            args = { 'AOP', ('The current AOP is %s'):format(GlobalState[AOP_KEY] or Config.Aop.default) }
+            args = { 'AOP', ('The current AOP is %s'):format(GlobalState[AOP_KEY] or Config.Aop.default) },
         })
     end, false)
 
@@ -359,8 +359,8 @@ CreateThread(function()
     minimapScaleform = RequestScaleformMovie('minimap')
 
     while true do
-        for _, component in ipairs(HIDDEN_COMPONENTS) do
-            HideHudComponentThisFrame(component)
+        for i = 1, #HIDDEN_COMPONENTS do
+            HideHudComponentThisFrame(HIDDEN_COMPONENTS[i])
         end
 
         if HasScaleformMovieLoaded(minimapScaleform) then

@@ -1,14 +1,16 @@
 -- Based on nearest-postal by DevBlocky, MIT (postals/LICENSE)
 
 Postal = {
-    list = {}
+    list = {},
 }
 
 function Postal.find(coords)
     local position = vec(coords[1], coords[2])
+    local list = Postal.list
     local nearest, nearestDistance
 
-    for _, postal in ipairs(Postal.list) do
+    for i = 1, #list do
+        local postal = list[i]
         local distance = #(position - postal.coords)
 
         if not nearestDistance or distance < nearestDistance then
@@ -28,7 +30,7 @@ if raw then
     for i, postal in ipairs(json.decode(raw)) do
         Postal.list[i] = {
             code = tostring(postal.code),
-            coords = vec(postal.x, postal.y)
+            coords = vec(postal.x, postal.y),
         }
     end
 else

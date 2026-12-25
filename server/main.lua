@@ -34,7 +34,7 @@ if Config.Aop.enabled then
 
         if Config.Aop.announce then
             TriggerClientEvent('chat:addMessage', -1, {
-                args = { 'AOP', ('The AOP is now %s'):format(aop) }
+                args = { 'AOP', ('The AOP is now %s'):format(aop) },
             })
         elseif source ~= 0 then
             reply(source, ('AOP changed to %s'):format(aop))

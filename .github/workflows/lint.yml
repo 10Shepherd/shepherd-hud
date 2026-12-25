@@ -1,0 +1,16 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  luacheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lunarmodules/luacheck@v1
+        with:
+          # .luacheckrc isn't uploaded, so the settings are here. 111-113 are the FiveM globals luacheck doesn't know.
+          args: . --std lua54 --max-line-length 160 --ignore 111 112 113

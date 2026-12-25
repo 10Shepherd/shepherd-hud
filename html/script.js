@@ -2,8 +2,34 @@
 
 const hud = document.getElementById('shepherd-hud');
 
+const elements = new Map();
+const texts = new Map();
+const widths = new Map();
+
+function getElement(id) {
+    let element = elements.get(id);
+
+    if (!element) {
+        element = document.getElementById(id);
+        elements.set(id, element);
+    }
+
+    return element;
+}
+
+// Updates arrive many times a second and most values stay the same, so only touch the page when one changes
 function setText(id, text) {
-    document.getElementById(id).textContent = text;
+    if (!texts.has(id) || texts.get(id) !== text) {
+        texts.set(id, text);
+        getElement(id).textContent = text;
+    }
+}
+
+function setWidth(id, percentage) {
+    if (widths.get(id) !== percentage) {
+        widths.set(id, percentage);
+        getElement(id).style.width = `${percentage}%`;
+    }
 }
 
 function applyLayout({ left, bottom, mapWidth, duration }) {
@@ -26,21 +52,21 @@ function applyVehicle(state) {
 
     const isNumber = typeof state.speedLimit === 'number';
     setText('speed-limit', isNumber ? state.speedLimit : 'NONE');
-    document.getElementById('speed-limit').classList.toggle('no-number', !isNumber);
+    getElement('speed-limit').classList.toggle('no-number', !isNumber);
     hud.classList.toggle('speeding', isNumber && state.hasLimit && state.speed > state.speedLimit);
 
-    document.getElementById('fuel').style.width = `${state.fuel}%`;
+    setWidth('fuel', state.fuel);
 }
 
 function applyStatus(state) {
-    document.getElementById('health').style.width = `${state.health}%`;
-    document.getElementById('armour').style.width = `${state.armour}%`;
+    setWidth('health', state.health);
+    setWidth('armour', state.armour);
 
     const underwater = state.oxygen !== false;
     hud.classList.toggle('underwater', underwater);
 
     if (underwater) {
-        document.getElementById('oxygen').style.width = `${state.oxygen}%`;
+        setWidth('oxygen', state.oxygen);
     }
 }
 
@@ -61,7 +87,7 @@ function applyUpdate(state) {
     setText('time', state.time);
     setText('route', state.route);
     setText('voice-range', state.voiceRange);
-    document.getElementById('voice').classList.toggle('talking', Boolean(state.talking));
+    getElement('voice').classList.toggle('talking', Boolean(state.talking));
 
     applyStatus(state);
 

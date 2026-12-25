@@ -15,17 +15,17 @@ ui_page 'html/index.html'
 
 shared_scripts {
     'config.lua',
-    'shared/postal.lua'
+    'shared/postal.lua',
 }
 
 client_scripts {
     'client/postal.lua',
-    'client/main.lua'
+    'client/main.lua',
 }
 
 server_scripts {
     'server/main.lua',
-    'server/postal.lua'
+    'server/postal.lua',
 }
 
 files {
@@ -33,7 +33,7 @@ files {
     'html/style.css',
     'html/script.js',
     'html/fonts/*.ttf',
-    'postals/' .. postalMap
+    'postals/' .. postalMap,
 }
 
 postal_map(postalMap)

@@ -6,7 +6,7 @@ local route = nil
 local function notify(message)
     TriggerEvent('chat:addMessage', {
         color = { 255, 0, 0 },
-        args = { 'Postals', message }
+        args = { 'Postals', message },
     })
 end
 
@@ -70,7 +70,7 @@ RegisterCommand(settings.command, function(_, args)
 end, false)
 
 TriggerEvent('chat:addSuggestion', '/' .. settings.command, 'Set the GPS to a specific postal', {
-    { name = 'Postal Code', help = 'The postal to go to. Leave empty to remove the route' }
+    { name = 'Postal Code', help = 'The postal to go to. Leave empty to remove the route' },
 })
 
 exports('getPostal', function()
@@ -92,11 +92,19 @@ AddEventHandler('onClientResourceStop', function(resource)
 end)
 
 CreateThread(function()
+    local lastPosition
+
     while true do
         local coords = GetEntityCoords(PlayerPedId())
-        Postal.nearest = Postal.find(coords)
+        local position = coords.xy
 
-        if route and #(coords.xy - route.postal.coords) < settings.blip.arrivalDistance then
+        -- Checks every postal, so skip it while standing still
+        if position ~= lastPosition then
+            lastPosition = position
+            Postal.nearest = Postal.find(coords)
+        end
+
+        if route and #(position - route.postal.coords) < settings.blip.arrivalDistance then
             TriggerEvent('nearest-postal:arrivedAtPostal', route.postal.code)
             clearRoute()
             notify("You've reached your postal destination!")
