@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>shepherd-hud</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="shepherd-hud">
+        <div class="location">
+            <div class="speed-row vehicle-only">
+                <span class="speed" id="speed">0</span>
+                <span class="unit">MPH</span>
+                <span class="gear engine-only" id="gear">N</span>
+            </div>
+
+            <div class="main-row">
+                <div class="limit vehicle-only" id="limit">
+                    <span>SPEED</span>
+                    <span>LIMIT</span>
+                    <strong id="speed-limit">35</strong>
+                </div>
+
+                <div class="rule"></div>
+
+                <div class="details">
+                    <div class="street-row">
+                        <span class="direction" id="direction">N</span>
+                        <span id="postal">---</span>
+                        <span id="street"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="area" id="area"></span>
+                        <span class="time" id="time">00:00</span>
+                        <span class="fuel vehicle-only engine-only">
+                            <svg viewBox="0 0 20 18" aria-hidden="true">
+                                <path fill="#fff" fill-rule="evenodd" d="M2 1h8a1 1 0 0 1 1 1v15H1V2a1 1 0 0 1 1-1zm1.500 2.500v4h5v-4z"/>
+                                <path fill="none" stroke="#fff" stroke-width="1.500" d="M11 9h1.500v5a1.700 1.700 0 0 0 3.400 0V9l2-3"/>
+                            </svg>
+                            <span class="fuel-track"><span class="fuel-fill" id="fuel"></span></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="voice" id="voice">
+                <svg viewBox="0 0 26 30" aria-hidden="true">
+                    <path fill="#8fb0bd" d="M1 8h8v14H1z"/>
+                    <path fill="#e3edef" d="M7 8 17 1v28L7 22z"/>
+                    <path class="wave" fill="none" stroke="#8fb0bd" stroke-width="2" d="M20 8q5 7 0 14"/>
+                </svg>
+                <span id="voice-range">N</span>
+            </div>
+        </div>
+
+        <div class="bars">
+            <span class="bar"><span class="health-fill" id="health"></span></span>
+            <span class="bar"><span class="armour-fill" id="armour"></span></span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

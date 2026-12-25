@@ -1,0 +1,1 @@
+exports('getPostalServer', Postal.find)

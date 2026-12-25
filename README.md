@@ -1,0 +1,72 @@
+# shepherd-hud
+
+Location and vehicle HUD for FiveM. Standalone, with postals built in.
+
+On foot, the minimap is hidden and the HUD sits in its place, showing your direction, postal, street, area, time, voice range, health and armour. Get in a vehicle and it slides over to make room for the map, then adds speed, gear, speed limit and fuel.
+
+## Install
+
+1. Drop `shepherd-hud` into your `resources` folder.
+2. Add `ensure shepherd-hud` to `server.cfg`.
+3. Set `Config.Postal.file` to match your postal map. The new, old and OCRP maps are included.
+4. Remove `nearest-postal` if you have it, otherwise `/postal` runs twice.
+
+The voice range needs [pma-voice](https://github.com/AvarianKnight/pma-voice). Everything else works without it.
+
+## Commands
+
+| Command | |
+| --- | --- |
+| `/shud` | Toggle the HUD and minimap |
+| `/postal <code>` | Set a route to a postal, or clear it if you leave the code out |
+| `/aop` | Show the current AOP in chat |
+| `/setaop <area>` | Change the AOP for everyone |
+
+`/setaop` needs an ace:
+
+```cfg
+add_ace group.admin command.setaop allow
+```
+
+## Config
+
+Everything is in `config.lua`, apart from colours, which are at the top of `html/style.css`.
+
+GTA has no speed limit data, so the limits come from the street list in the config. Names have to match what the HUD shows, and any street not listed uses the default.
+
+Already have an AOP script? Set `Config.Aop.enabled` to `false`.
+
+## Fuel
+
+If your fuel script sets the native fuel level, there's nothing to do. If not, set the gauge yourself:
+
+```lua
+exports['shepherd-hud']:setFuel(75)  -- 0 to 100
+exports['shepherd-hud']:setFuel(nil) -- back to native fuel
+
+TriggerClientEvent('shepherd-hud:setFuel', source, 75) -- from the server
+```
+
+Call it while the player is in the vehicle. It resets when they get out, and only changes the gauge, not the actual fuel.
+
+## Other exports
+
+```lua
+-- client
+exports['shepherd-hud']:setVisible(false)
+exports['shepherd-hud']:isVisible()
+exports['shepherd-hud']:getPostal()
+exports['shepherd-hud']:getDistance()
+exports['shepherd-hud']:getNearest() -- { code, dist }
+
+-- server
+exports['shepherd-hud']:getPostalServer(coords) -- { code, dist }
+```
+
+`shepherd-hud:setVisible` also works as a client event.
+
+The postal exports match nearest-postal's, so scripts using it only need the resource name changed. The `nearest-postal:arrivedAtPostal` and `nearest-postal:removedPostalBlip` events still fire under those names.
+
+## Credits
+
+Postal code and data come from [nearest-postal](https://github.com/DevBlocky/nearest-postal) by DevBlocky (MIT, see `postals/LICENSE`). The font is Barlow Condensed (OFL, see `html/fonts/OFL.txt`).
