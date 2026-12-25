@@ -4,11 +4,13 @@ Location and vehicle HUD for FiveM. Standalone, with postals built in.
 
 On foot, the minimap is hidden and the HUD sits in its place, showing your direction, postal, street, area, time, voice range, health and armour. Get in a vehicle and it slides over to make room for the map, then adds speed, gear, speed limit and fuel.
 
+The speed turns red when you're over the limit and the fuel bar flashes when it's low. An oxygen bar appears while you're underwater.
+
 ## Install
 
 1. Drop `shepherd-hud` into your `resources` folder.
 2. Add `ensure shepherd-hud` to `server.cfg`.
-3. Set `Config.Postal.file` to match your postal map. The new, old and OCRP maps are included.
+3. Set `postalMap` at the top of `fxmanifest.lua` to match your postal map. The new, old and OCRP maps are included.
 4. Remove `nearest-postal` if you have it, otherwise `/postal` runs twice.
 
 The voice range needs [pma-voice](https://github.com/AvarianKnight/pma-voice). Everything else works without it.
@@ -18,9 +20,10 @@ The voice range needs [pma-voice](https://github.com/AvarianKnight/pma-voice). E
 | Command | |
 | --- | --- |
 | `/shud` | Toggle the HUD and minimap |
-| `/postal <code>` | Set a route to a postal, or clear it if you leave the code out |
+| `/postal <code>` | Set a route to a postal and show the distance to it, or clear it if you leave the code out |
+| `/cinematic` | Hide the HUD and add black bars |
 | `/aop` | Show the current AOP in chat |
-| `/setaop <area>` | Change the AOP for everyone |
+| `/setaop <area>` | Change the AOP and announce it in chat. Changes are logged in the server console |
 
 `/setaop` needs an ace:
 
@@ -30,7 +33,7 @@ add_ace group.admin command.setaop allow
 
 ## Config
 
-Everything is in `config.lua`, apart from colours, which are at the top of `html/style.css`.
+Everything is in `config.lua`, apart from the postal map (`fxmanifest.lua`) and colours (top of `html/style.css`).
 
 GTA has no speed limit data, so the limits come from the street list in the config. Names have to match what the HUD shows, and any street not listed uses the default.
 
@@ -63,9 +66,13 @@ exports['shepherd-hud']:getNearest() -- { code, dist }
 exports['shepherd-hud']:getPostalServer(coords) -- { code, dist }
 ```
 
-`shepherd-hud:setVisible` also works as a client event.
+`shepherd-hud:setVisible` also works as a client event. It's separate from `/shud`, so `setVisible(true)` won't bring the HUD back for a player who turned it off.
 
 The postal exports match nearest-postal's, so scripts using it only need the resource name changed. The `nearest-postal:arrivedAtPostal` and `nearest-postal:removedPostalBlip` events still fire under those names.
+
+## License
+
+MIT with the Commons Clause, see [LICENSE](LICENSE). Use it, edit it and share it for free, but don't sell it, edited or not. Keep the license and credit with any copy you share. The nearest-postal code and data and the font keep their own licenses, listed below.
 
 ## Credits
 

@@ -32,6 +32,7 @@
                     <div class="info-row">
                         <span class="area" id="area"></span>
                         <span class="time" id="time">00:00</span>
+                        <span class="route" id="route"></span>
                         <span class="fuel vehicle-only engine-only">
                             <svg viewBox="0 0 20 18" aria-hidden="true">
                                 <path fill="#fff" fill-rule="evenodd" d="M2 1h8a1 1 0 0 1 1 1v15H1V2a1 1 0 0 1 1-1zm1.500 2.500v4h5v-4z"/>
@@ -56,8 +57,12 @@
         <div class="bars">
             <span class="bar"><span class="health-fill" id="health"></span></span>
             <span class="bar"><span class="armour-fill" id="armour"></span></span>
+            <span class="bar oxygen"><span class="oxygen-fill" id="oxygen"></span></span>
         </div>
     </main>
+
+    <div class="cinematic-bar top"></div>
+    <div class="cinematic-bar bottom"></div>
 
     <script src="script.js"></script>
 </body>

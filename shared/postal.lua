@@ -20,8 +20,9 @@ function Postal.find(coords)
     return nearest and { code = nearest.code, dist = nearestDistance }
 end
 
-local path = ('postals/%s'):format(Config.Postal.file)
-local raw = LoadResourceFile(GetCurrentResourceName(), path)
+local resource = GetCurrentResourceName()
+local path = ('postals/%s'):format(GetResourceMetadata(resource, 'postal_map', 0))
+local raw = LoadResourceFile(resource, path)
 
 if raw then
     for i, postal in ipairs(json.decode(raw)) do
@@ -31,5 +32,5 @@ if raw then
         }
     end
 else
-    print(('Could not load %s. Check Config.Postal.file.'):format(path))
+    print(('Could not load %s. Check postalMap in fxmanifest.lua.'):format(path))
 end

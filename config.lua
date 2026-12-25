@@ -1,7 +1,7 @@
 Config = {}
 
 Config.Postal = {
-    file = 'new-postals.json', -- or old-postals.json, ocrp-postals.json
+    -- the postal map is set in fxmanifest.lua
     fallback = '---',
     command = 'postal',
     updateInterval = 300, -- ms
@@ -17,6 +17,11 @@ Config.Postal = {
 -- Toggles the HUD and minimap
 Config.Command = 'shud'
 
+-- Hides the HUD and adds black bars
+Config.CinematicCommand = 'cinematic'
+
+Config.LowFuel = 15 -- percent
+
 -- ms
 Config.UpdateInterval = {
     onFoot = 200,
@@ -29,8 +34,10 @@ Config.TransitionTime = 450
 Config.Aop = {
     enabled = true,
     default = 'Los Santos',
+    announce = true, -- tell everyone in chat when it changes
     showCommand = 'aop',
-    command = 'setaop' -- needs the command.setaop ace
+    command = 'setaop', -- needs the command.setaop ace
+    maxLength = 50
 }
 
 -- Used when pma-voice isn't running

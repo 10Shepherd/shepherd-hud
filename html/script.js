@@ -19,12 +19,15 @@ function applyVehicle(state) {
     hud.classList.toggle('no-engine', !state.hasEngine);
     hud.classList.toggle('no-limit', !state.hasLimit);
 
+    hud.classList.toggle('low-fuel', state.lowFuel);
+
     setText('speed', state.speed);
     setText('gear', state.gear);
 
     const isNumber = typeof state.speedLimit === 'number';
     setText('speed-limit', isNumber ? state.speedLimit : 'NONE');
     document.getElementById('speed-limit').classList.toggle('no-number', !isNumber);
+    hud.classList.toggle('speeding', isNumber && state.hasLimit && state.speed > state.speedLimit);
 
     document.getElementById('fuel').style.width = `${state.fuel}%`;
 }
@@ -32,10 +35,18 @@ function applyVehicle(state) {
 function applyStatus(state) {
     document.getElementById('health').style.width = `${state.health}%`;
     document.getElementById('armour').style.width = `${state.armour}%`;
+
+    const underwater = state.oxygen !== false;
+    hud.classList.toggle('underwater', underwater);
+
+    if (underwater) {
+        document.getElementById('oxygen').style.width = `${state.oxygen}%`;
+    }
 }
 
 function applyUpdate(state) {
     hud.classList.toggle('visible', state.visible);
+    document.body.classList.toggle('cinematic', state.cinematic);
 
     if (!state.visible) {
         return;
@@ -48,6 +59,7 @@ function applyUpdate(state) {
     setText('street', state.street);
     setText('area', state.area);
     setText('time', state.time);
+    setText('route', state.route);
     setText('voice-range', state.voiceRange);
     document.getElementById('voice').classList.toggle('talking', Boolean(state.talking));
 

@@ -42,6 +42,12 @@ local function setRoute(postal)
     route = { blip = blip, postal = postal }
 end
 
+function Postal.getRoute()
+    if route then
+        return route.postal.code, #(GetEntityCoords(PlayerPedId()).xy - route.postal.coords)
+    end
+end
+
 RegisterCommand(settings.command, function(_, args)
     if not args[1] then
         if route then

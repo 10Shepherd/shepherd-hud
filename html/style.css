@@ -16,6 +16,8 @@
     --fuel: #ffb81f;
     --health: #6fb56f;
     --armour: #5aa9d6;
+    --oxygen: #d5eef7;
+    --warning: #ff4d42;
     --ink: #111315;
 
     /* 1px at 1080p */
@@ -111,6 +113,7 @@ body {
 .speed {
     font-size: calc(var(--px) * 44);
     line-height: 0.8;
+    transition: color 200ms;
 }
 
 .unit {
@@ -216,6 +219,7 @@ body {
 }
 
 .time,
+.route:not(:empty),
 .fuel {
     display: flex;
     align-items: center;
@@ -309,7 +313,8 @@ body {
 }
 
 .health-fill,
-.armour-fill {
+.armour-fill,
+.oxygen-fill {
     display: block;
     width: 0;
     height: 100%;
@@ -323,4 +328,60 @@ body {
 
 .armour-fill {
     background: var(--armour);
+}
+
+.oxygen-fill {
+    background: var(--oxygen);
+}
+
+.oxygen {
+    transition: all var(--duration) var(--ease);
+}
+
+#shepherd-hud:not(.underwater) .oxygen {
+    flex: 0;
+    margin-left: calc(var(--px) * -8);
+    opacity: 0;
+}
+
+.speeding .speed {
+    color: var(--warning);
+}
+
+.low-fuel .fuel-fill {
+    background: var(--warning);
+}
+
+.in-vehicle.low-fuel .fuel svg,
+.in-vehicle.low-fuel .fuel-fill {
+    animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    to {
+        opacity: 0.35;
+    }
+}
+
+.cinematic-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 12vh;
+    background: #000000;
+    transition: transform var(--duration) var(--ease);
+}
+
+.cinematic-bar.top {
+    top: 0;
+    transform: translateY(-101%);
+}
+
+.cinematic-bar.bottom {
+    bottom: 0;
+    transform: translateY(101%);
+}
+
+.cinematic .cinematic-bar {
+    transform: none;
 }
