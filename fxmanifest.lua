@@ -8,7 +8,7 @@ lua54 'yes'
 name 'shepherd-hud'
 author '10Shepherd'
 description 'Standalone location and vehicle HUD with built-in postals'
-version '2.2.0'
+version '2.3.0'
 repository 'https://github.com/10Shepherd/shepherd-hud'
 
 dependency 'ox_lib' -- notifications
@@ -27,6 +27,7 @@ client_scripts {
 }
 
 server_scripts {
+    'server/stafflog.lua',
     'server/main.lua',
     'server/postal.lua',
 }

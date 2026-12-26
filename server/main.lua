@@ -27,7 +27,9 @@ if Config.Aop.enabled then
             return
         end
 
+        local old = GlobalState[AOP_KEY]
         GlobalState[AOP_KEY] = aop
+        StaffLogAop(source, old, aop)
 
         local admin = source == 0 and 'console' or ('%s (%s)'):format(GetPlayerName(source), source)
         print(('AOP changed to "%s" by %s'):format(aop, admin))

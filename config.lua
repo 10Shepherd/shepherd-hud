@@ -40,6 +40,12 @@ Config.Aop = {
     maxLength = 50,
 }
 
+-- Posts AOP changes to a staff-only Discord channel. The webhook goes in server.cfg, above the ensure lines:
+--   set shepherd_hud_log_webhook "https://discord.com/api/webhooks/..."
+Config.StaffLog = {
+    username = 'AOP log',
+}
+
 -- Used when pma-voice isn't running
 Config.VoiceFallback = 'N'
 

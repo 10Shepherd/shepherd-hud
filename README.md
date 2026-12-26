@@ -31,6 +31,12 @@ The voice range needs [pma-voice](https://github.com/AvarianKnight/pma-voice). E
 add_ace group.admin command.setaop allow
 ```
 
+To also post AOP changes to a staff-only Discord channel, add a webhook to `server.cfg`, above the `ensure` lines. Use `set`, not `setr` or `sets`:
+
+```cfg
+set shepherd_hud_log_webhook "https://discord.com/api/webhooks/..."
+```
+
 ## Config
 
 Everything is in `config.lua`, apart from the postal map (`fxmanifest.lua`) and colours (top of `html/style.css`).
