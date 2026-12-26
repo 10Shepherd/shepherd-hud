@@ -81,6 +81,8 @@ The postal exports match nearest-postal's, so scripts using it only need the res
 
 MIT with the Commons Clause, see [LICENSE](LICENSE). Use it, edit it and share it for free, but don't sell it, edited or not. Keep the license and credit with any copy you share. The nearest-postal code and data and the font keep their own licenses, listed below.
 
+Running this on a server that takes donations is allowed. Selling the script itself, or a modified version of it, is not.
+
 ## Credits
 
 Postal code and data come from [nearest-postal](https://github.com/DevBlocky/nearest-postal) by DevBlocky (MIT, see `postals/LICENSE`). The font is Barlow Condensed (OFL, see `html/fonts/OFL.txt`).
