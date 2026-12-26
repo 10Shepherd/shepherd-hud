@@ -4,7 +4,7 @@ local function reply(source, message)
     if source == 0 then
         print(message)
     else
-        TriggerClientEvent('chat:addMessage', source, { args = { 'AOP', message } })
+        TriggerClientEvent('ox_lib:notify', source, Notification('AOP', message))
     end
 end
 
@@ -33,9 +33,7 @@ if Config.Aop.enabled then
         print(('AOP changed to "%s" by %s'):format(aop, admin))
 
         if Config.Aop.announce then
-            TriggerClientEvent('chat:addMessage', -1, {
-                args = { 'AOP', ('The AOP is now %s'):format(aop) },
-            })
+            TriggerClientEvent('ox_lib:notify', -1, Notification('AOP', ('The AOP is now %s'):format(aop)))
         elseif source ~= 0 then
             reply(source, ('AOP changed to %s'):format(aop))
         end

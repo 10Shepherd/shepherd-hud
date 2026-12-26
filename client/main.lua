@@ -279,6 +279,14 @@ local function setVisible(visible)
     updateMap()
 end
 
+local function getAop()
+    if not Config.Aop.enabled then
+        return nil
+    end
+
+    return GlobalState[AOP_KEY] or Config.Aop.default
+end
+
 local function setFuel(level)
     local vehicle = GetVehiclePedIsIn(PlayerPedId(), false)
     level = tonumber(level)
@@ -288,6 +296,7 @@ end
 exports('setFuel', setFuel)
 exports('setVisible', setVisible)
 exports('isVisible', isEnabled)
+exports('getAop', getAop)
 
 RegisterNetEvent('shepherd-hud:setVisible', setVisible)
 RegisterNetEvent('shepherd-hud:setFuel', setFuel)
@@ -297,7 +306,7 @@ RegisterCommand(Config.Command, function()
         or hiddenByScript and 'Another script is hiding the HUD'
 
     if blocker then
-        TriggerEvent('chat:addMessage', { args = { 'HUD', blocker } })
+        TriggerEvent('ox_lib:notify', Notification('HUD', blocker, 'error'))
         return
     end
 
@@ -316,12 +325,14 @@ TriggerEvent('chat:addSuggestion', '/' .. Config.CinematicCommand, 'Toggle cinem
 
 if Config.Aop.enabled then
     RegisterCommand(Config.Aop.showCommand, function()
-        TriggerEvent('chat:addMessage', {
-            args = { 'AOP', ('The current AOP is %s'):format(GlobalState[AOP_KEY] or Config.Aop.default) },
-        })
+        TriggerEvent('ox_lib:notify', Notification('AOP', ('The current AOP is %s'):format(getAop())))
     end, false)
 
     TriggerEvent('chat:addSuggestion', '/' .. Config.Aop.showCommand, 'Show the current area of patrol')
+
+    AddStateBagChangeHandler(AOP_KEY, 'global', function(_, _, aop)
+        TriggerEvent('shepherd-hud:aopChanged', aop or Config.Aop.default)
+    end)
 end
 
 RegisterNUICallback('shepherd-hud:ready', function(_, cb)

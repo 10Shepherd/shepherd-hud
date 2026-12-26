@@ -11,10 +11,13 @@ description 'Standalone location and vehicle HUD with built-in postals'
 version '2.2.0'
 repository 'https://github.com/10Shepherd/shepherd-hud'
 
+dependency 'ox_lib' -- notifications
+
 ui_page 'html/index.html'
 
 shared_scripts {
     'config.lua',
+    'shared/notify.lua',
     'shared/postal.lua',
 }
 

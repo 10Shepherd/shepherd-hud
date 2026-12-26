@@ -1,6 +1,6 @@
 # shepherd-hud
 
-Location and vehicle HUD for FiveM. Standalone, with postals built in.
+Location and vehicle HUD for FiveM. Postals are built in, and notifications use [ox_lib](https://github.com/overextended/ox_lib).
 
 On foot, the minimap is hidden and the HUD sits in its place, showing your direction, postal, street, area, time, voice range, health and armour. Get in a vehicle and it slides over to make room for the map, then adds speed, gear, speed limit and fuel.
 
@@ -9,7 +9,7 @@ The speed turns red when you're over the limit and the fuel bar flashes when it'
 ## Install
 
 1. Drop `shepherd-hud` into your `resources` folder.
-2. Add `ensure shepherd-hud` to `server.cfg`.
+2. Install the release zip of [ox_lib](https://github.com/overextended/ox_lib), then add `ensure ox_lib` and `ensure shepherd-hud` to `server.cfg`, in that order.
 3. Set `postalMap` at the top of `fxmanifest.lua` to match your postal map. The new, old and OCRP maps are included.
 4. Remove `nearest-postal` if you have it, otherwise `/postal` runs twice.
 
@@ -22,8 +22,8 @@ The voice range needs [pma-voice](https://github.com/AvarianKnight/pma-voice). E
 | `/shud` | Toggle the HUD and minimap |
 | `/postal <code>` | Set a route to a postal and show the distance to it, or clear it if you leave the code out |
 | `/cinematic` | Hide the HUD and add black bars |
-| `/aop` | Show the current AOP in chat |
-| `/setaop <area>` | Change the AOP and announce it in chat. Changes are logged in the server console |
+| `/aop` | Show the current AOP |
+| `/setaop <area>` | Change the AOP and notify everyone. Changes are logged in the server console |
 
 `/setaop` needs an ace:
 
@@ -58,6 +58,7 @@ Call it while the player is in the vehicle. It resets when they get out, and onl
 -- client
 exports['shepherd-hud']:setVisible(false)
 exports['shepherd-hud']:isVisible()
+exports['shepherd-hud']:getAop() -- nil when Config.Aop.enabled is false
 exports['shepherd-hud']:getPostal()
 exports['shepherd-hud']:getDistance()
 exports['shepherd-hud']:getNearest() -- { code, dist }
@@ -67,6 +68,12 @@ exports['shepherd-hud']:getPostalServer(coords) -- { code, dist }
 ```
 
 `shepherd-hud:setVisible` also works as a client event. It's separate from `/shud`, so `setVisible(true)` won't bring the HUD back for a player who turned it off.
+
+To follow the AOP, listen for the client event it fires on every change:
+
+```lua
+AddEventHandler('shepherd-hud:aopChanged', function(aop) end)
+```
 
 The postal exports match nearest-postal's, so scripts using it only need the resource name changed. The `nearest-postal:arrivedAtPostal` and `nearest-postal:removedPostalBlip` events still fire under those names.
 

@@ -3,11 +3,8 @@
 local settings = Config.Postal
 local route = nil
 
-local function notify(message)
-    TriggerEvent('chat:addMessage', {
-        color = { 255, 0, 0 },
-        args = { 'Postals', message },
-    })
+local function notify(message, type)
+    TriggerEvent('ox_lib:notify', Notification('Postals', message, type))
 end
 
 local function clearRoute()
@@ -65,7 +62,7 @@ RegisterCommand(settings.command, function(_, args)
         setRoute(postal)
         notify(('Drawing a route to %s'):format(postal.code))
     else
-        notify("That postal doesn't exist")
+        notify("That postal doesn't exist", 'error')
     end
 end, false)
 
@@ -107,7 +104,7 @@ CreateThread(function()
         if route and #(position - route.postal.coords) < settings.blip.arrivalDistance then
             TriggerEvent('nearest-postal:arrivedAtPostal', route.postal.code)
             clearRoute()
-            notify("You've reached your postal destination!")
+            notify("You've reached your postal destination!", 'success')
         end
 
         Wait(settings.updateInterval)
