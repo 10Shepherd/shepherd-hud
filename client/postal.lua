@@ -12,16 +12,6 @@ local function clearRoute()
     route = nil
 end
 
-local function getByCode(code)
-    code = code:upper()
-
-    for _, postal in ipairs(Postal.list) do
-        if postal.code:upper() == code then
-            return postal
-        end
-    end
-end
-
 local function setRoute(postal)
     if route then
         clearRoute()
@@ -56,7 +46,7 @@ RegisterCommand(settings.command, function(_, args)
         return
     end
 
-    local postal = getByCode(args[1])
+    local postal = Postal.byCode[args[1]:upper()]
 
     if postal then
         setRoute(postal)
@@ -95,7 +85,6 @@ CreateThread(function()
         local coords = GetEntityCoords(PlayerPedId())
         local position = coords.xy
 
-        -- Checks every postal, so skip it while standing still
         if position ~= lastPosition then
             lastPosition = position
             Postal.nearest = Postal.find(coords)

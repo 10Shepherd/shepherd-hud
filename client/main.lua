@@ -11,6 +11,9 @@ local HIDDEN_COMPONENTS = { 6, 7, 8, 9 } -- vehicle name, area, vehicle class, s
 local MINIMAP_BARS_DEFAULT = 0
 local MINIMAP_BARS_HIDDEN = 3
 
+local LAYOUT_INTERVAL = 1000 -- ms, only changes with the resolution or safe zone
+local LOCATION_INTERVAL = 200 -- ms
+
 local CLASS_CYCLE = 13
 
 local OFF_ROAD_CLASSES = { [14] = true, [15] = true, [16] = true, [21] = true } -- boats, helis, planes, trains
@@ -28,6 +31,9 @@ local fuelOverride = nil
 local oxygenMax = nil
 local lastState = nil
 local lastLayout = nil
+local nextLayoutAt = 0
+local nextLocationAt = 0
+local lastStreet, lastArea = '', ''
 
 local function isEnabled()
     return not hiddenByPlayer and not hiddenByScript
@@ -43,6 +49,14 @@ local function getDirection(entity)
 end
 
 local function getLocation(coords)
+    local now = GetGameTimer()
+
+    if now < nextLocationAt then
+        return lastStreet, lastArea
+    end
+
+    nextLocationAt = now + LOCATION_INTERVAL
+
     local streetHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
     local area = GetLabelText(GetNameOfZone(coords.x, coords.y, coords.z))
 
@@ -50,7 +64,8 @@ local function getLocation(coords)
         area = ''
     end
 
-    return GetStreetNameFromHashKey(streetHash), area
+    lastStreet, lastArea = GetStreetNameFromHashKey(streetHash), area
+    return lastStreet, lastArea
 end
 
 local function getPostal()
@@ -95,7 +110,7 @@ local function getOxygen(ped)
         return false
     end
 
-    -- lung capacity differs per player, so each dive starts at 100%
+    -- lung capacity differs per player
     local remaining = GetPlayerUnderwaterTimeRemaining(PlayerId())
     oxygenMax = math.max(oxygenMax or 0.0, remaining)
 
@@ -168,11 +183,27 @@ local function refreshMap()
     end)
 end
 
+local function setMinimapBars(scaleform, style)
+    BeginScaleformMovieMethod(scaleform, 'SETUP_HEALTH_ARMOUR')
+    ScaleformMovieMethodAddParamInt(style)
+    EndScaleformMovieMethod()
+end
+
+local function hideMinimapBars()
+    if minimapScaleform and HasScaleformMovieLoaded(minimapScaleform) then
+        setMinimapBars(minimapScaleform, MINIMAP_BARS_HIDDEN)
+    end
+end
+
 local function updateMap()
     local visible = isEnabled() and not cinematic and inVehicle and GetGameTimer() >= showMapAt
 
     -- only show it once so other scripts can still hide it
     if not visible or not mapVisible then
+        if visible then
+            hideMinimapBars()
+        end
+
         DisplayRadar(visible)
     end
 
@@ -182,12 +213,6 @@ local function updateMap()
         mapRefreshed = true
         refreshMap()
     end
-end
-
-local function setMinimapBars(scaleform, style)
-    BeginScaleformMovieMethod(scaleform, 'SETUP_HEALTH_ARMOUR')
-    ScaleformMovieMethodAddParamInt(style)
-    EndScaleformMovieMethod()
 end
 
 local function hasChanged(previous, current)
@@ -205,6 +230,14 @@ local function hasChanged(previous, current)
 end
 
 local function sendLayout()
+    local now = GetGameTimer()
+
+    if now < nextLayoutAt then
+        return
+    end
+
+    nextLayoutAt = now + LAYOUT_INTERVAL
+
     local layout = getLayout()
 
     if hasChanged(lastLayout, layout) then
@@ -338,6 +371,7 @@ end
 RegisterNUICallback('shepherd-hud:ready', function(_, cb)
     lastState = nil
     lastLayout = nil
+    nextLayoutAt = 0
     nuiReady = true
     cb('ok')
 end)
@@ -374,8 +408,9 @@ CreateThread(function()
             HideHudComponentThisFrame(HIDDEN_COMPONENTS[i])
         end
 
-        if HasScaleformMovieLoaded(minimapScaleform) then
-            setMinimapBars(minimapScaleform, MINIMAP_BARS_HIDDEN)
+        -- The game keeps bringing the bars back
+        if not IsRadarHidden() then
+            hideMinimapBars()
         end
 
         Wait(0)

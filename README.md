@@ -83,6 +83,10 @@ AddEventHandler('shepherd-hud:aopChanged', function(aop) end)
 
 The postal exports match nearest-postal's, so scripts using it only need the resource name changed. The `nearest-postal:arrivedAtPostal` and `nearest-postal:removedPostalBlip` events still fire under those names.
 
+## Changelog
+
+Changes between releases are in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 MIT with the Commons Clause, see [LICENSE](LICENSE). Use it, edit it and share it for free, but don't sell it, edited or not. Keep the license and credit with any copy you share. The nearest-postal code and data and the font keep their own licenses, listed below.
