@@ -1,3 +1,5 @@
+[![Lint](https://github.com/10Shepherd/shepherd-hud/actions/workflows/lint.yml/badge.svg)](https://github.com/10Shepherd/shepherd-hud/actions/workflows/lint.yml)
+
 # shepherd-hud
 
 Location and vehicle HUD for FiveM. Postals are built in, and notifications use [ox_lib](https://github.com/overextended/ox_lib).
