@@ -87,7 +87,6 @@ local function send()
     end
 end
 
--- fields: { name, value } pairs, values already escaped.
 local function enqueue(title, color, fields)
     local list = {}
     for i, field in ipairs(fields) do

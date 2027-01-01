@@ -1,3 +1,2 @@
-# Local lint and formatter settings
 .luacheckrc
 stylua.toml
